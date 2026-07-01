@@ -1,10 +1,10 @@
 // B2B wholesale capabilities page
-// Phase 1: Display certifications and capabilities
-// Phase 2: Will add WholesaleInquiryForm component
+// Phase 2: WholesaleInquiryForm component integrated
 
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { CheckCircle2, Globe, Package, Truck, ShieldCheck } from "lucide-react";
+import { Globe, Package, Truck, ShieldCheck } from "lucide-react";
+import { WholesaleForm } from "@/components/forms/wholesale-form";
 
 export const Route = createFileRoute("/wholesale")({
   component: WholesalePage,
@@ -125,7 +125,7 @@ function WholesalePage() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {certifications.map((cert, index) => {
+            {certifications.map((cert, idx) => {
               const Icon = cert.icon;
               return (
                 <motion.div
@@ -133,7 +133,7 @@ function WholesalePage() {
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.6 }}
+                  transition={{ delay: idx * 0.1, duration: 0.6 }}
                   className="flex gap-6"
                 >
                   <div className="shrink-0">
@@ -171,22 +171,7 @@ function WholesalePage() {
               schedule a facility tour. Our B2B team responds within 24 hours.
             </p>
             <div className="bg-cream rounded-2xl p-12 border border-forest/10">
-              <div className="flex items-center justify-center gap-3 text-harvest mb-4">
-                <CheckCircle2 className="w-6 h-6" />
-                <span className="text-sm font-medium uppercase tracking-[0.2em]">
-                  Inquiry Form Coming Soon
-                </span>
-              </div>
-              <p className="text-sm text-forest/60 mb-8">
-                Wholesale inquiry form will be available in Phase 2. For
-                immediate assistance, please use the contact page.
-              </p>
-              <a
-                href="/contact"
-                className="inline-flex items-center justify-center bg-forest text-cream px-8 py-3 rounded-full font-medium text-sm tracking-wide hover:bg-forest-deep transition-colors"
-              >
-                Contact Us Now
-              </a>
+              <WholesaleForm />
             </div>
           </motion.div>
         </div>

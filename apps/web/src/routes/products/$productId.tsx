@@ -1,6 +1,6 @@
 // Individual product detail page
 // Phase 1: Display product information and specifications
-// Phase 2: Will add QuoteForm component
+// Phase 2: QuoteForm component integrated
 
 import { getProductById } from "@/lib/products-data";
 import type { Product } from "@/types/product";
@@ -9,8 +9,9 @@ import {
   notFound,
   useLoaderData,
 } from "@tanstack/react-router";
-import { ArrowLeft, Box, Calendar, Clock, Package } from "lucide-react";
+import { ArrowLeft, Box, Calendar, Clock } from "lucide-react";
 import { motion } from "motion/react";
+import { QuoteForm } from "@/components/forms/quote-form";
 
 export const Route = createFileRoute("/products/$productId")({
   component: ProductDetail,
@@ -176,24 +177,14 @@ function ProductDetail() {
             )}
 
             <div className="bg-sage/20 rounded-xl p-8 border border-forest/10">
-              <div className="flex items-start gap-4 mb-6">
-                <Package className="w-6 h-6 text-harvest shrink-0" />
-                <div>
-                  <h3 className="font-display text-xl mb-2">
-                    Request a Wholesale Quote
-                  </h3>
-                  <p className="text-sm text-forest/70">
-                    Interested in bulk orders? Contact us for wholesale pricing
-                    and custom packaging options.
-                  </p>
-                </div>
-              </div>
-              <a
-                href="/wholesale"
-                className="inline-flex items-center justify-center w-full bg-forest text-cream px-6 py-3 rounded-full font-medium text-sm tracking-wide hover:bg-forest-deep transition-colors"
-              >
-                Get Wholesale Quote
-              </a>
+              <h3 className="font-display text-xl mb-2">
+                Request a Wholesale Quote
+              </h3>
+              <p className="text-sm text-forest/70 mb-6">
+                Fill out the form below and we'll send you a custom quote within
+                48 hours.
+              </p>
+              <QuoteForm productName={product.name} />
             </div>
           </motion.div>
         </div>

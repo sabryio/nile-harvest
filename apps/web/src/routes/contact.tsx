@@ -1,10 +1,11 @@
 // General contact page with company information
-// Phase 1: Display contact information placeholders
-// Phase 2: Will add ContactForm component
+// Phase 2: ContactForm component integrated
 
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { Mail, Phone, MapPin, Clock, CheckCircle2 } from "lucide-react";
+import { ContactForm } from "@/components/forms/contact-form";
+import { getContactInfo } from "@/lib/contact-info";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -26,17 +27,8 @@ export const Route = createFileRoute("/contact")({
   }),
 });
 
-// TODO: Replace with actual business contact information
-const contactInfo = {
-  email: "info@freshlyfrozen-eg.com",
-  phone: "+20 XXX XXX XXXX",
-  whatsapp: "+20 XXX XXX XXXX",
-  address: "Egypt",
-  businessHours: "Sun-Thu: 9AM-6PM EET",
-  companyName: "Freshly Frozen Preservation Co.",
-};
-
 function ContactPage() {
+  const contactInfo = getContactInfo();
   return (
     <div className="py-24 px-6">
       <div className="max-w-7xl mx-auto">
@@ -159,36 +151,8 @@ function ContactPage() {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <div className="bg-sage/20 rounded-2xl p-10 border border-forest/10">
-              <div className="flex items-center justify-center gap-3 text-harvest mb-6">
-                <CheckCircle2 className="w-6 h-6" />
-                <span className="text-sm font-medium uppercase tracking-[0.2em]">
-                  Contact Form Coming Soon
-                </span>
-              </div>
-              <h2 className="font-display text-3xl mb-4 text-center">
-                Send us a message
-              </h2>
-              <p className="text-sm text-forest/60 text-center mb-8">
-                Our contact form is being finalized and will be available in
-                Phase 2. For immediate assistance, please email us directly or
-                call during business hours.
-              </p>
-              <div className="space-y-4">
-                <a
-                  href={`mailto:${contactInfo.email}`}
-                  className="flex items-center justify-center w-full bg-forest text-cream px-6 py-3 rounded-full font-medium text-sm tracking-wide hover:bg-forest-deep transition-colors"
-                >
-                  <Mail className="w-4 h-4 mr-2" />
-                  Email Us Directly
-                </a>
-                <a
-                  href={`https://wa.me/${contactInfo.whatsapp.replace(/\s/g, "").replace("+", "")}`}
-                  className="flex items-center justify-center w-full border border-forest text-forest px-6 py-3 rounded-full font-medium text-sm tracking-wide hover:bg-forest hover:text-cream transition-colors"
-                >
-                  <Phone className="w-4 h-4 mr-2" />
-                  WhatsApp
-                </a>
-              </div>
+              <h2 className="font-display text-3xl mb-6">Send us a message</h2>
+              <ContactForm />
             </div>
           </motion.div>
         </div>
