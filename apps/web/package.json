@@ -15,6 +15,7 @@
     "@nile-harvest/env": "workspace:*",
     "@nile-harvest/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.1",
+    "@tanstack/react-form": "^1.33.0",
     "@tanstack/react-query": "^5.101.2",
     "@tanstack/react-router": "^1.168.22",
     "dotenv": "catalog:",
