@@ -12,6 +12,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+function scrollToSection(sectionId: string) {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 const iqfSteps = [
   {
     step: "01",
@@ -107,21 +114,23 @@ function Index() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <a
-                href="#products"
+              <button
+                type="button"
+                onClick={() => scrollToSection("products")}
                 className="bg-forest text-cream px-8 py-4 rounded-full font-medium text-sm tracking-wide flex items-center gap-3 ring-1 ring-forest hover:bg-forest-deep transition-colors"
               >
                 <ShoppingBag className="w-5 h-5" />
                 Shop the Collection
-              </a>
-              <a
-                href="#trade"
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("trade")}
                 className="bg-cream/40 backdrop-blur-xl border border-forest/25 text-forest px-8 py-4 rounded-full font-medium text-sm tracking-wide hover:bg-cream transition-colors flex items-center justify-center gap-2"
               >
                 <Briefcase className="w-4 h-4" />
                 Wholesale Partnerships
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </button>
             </motion.div>
           </motion.div>
         </div>
@@ -374,12 +383,13 @@ function Index() {
                   </span>
                 </div>
               </motion.div>
-              <a
-                href="#cta"
+              <button
+                type="button"
+                onClick={() => scrollToSection("cta")}
                 className="inline-flex items-center gap-3 bg-cream text-forest px-8 py-4 rounded-full text-sm font-medium tracking-wide hover:bg-sage transition-colors"
               >
                 Request Wholesale Catalog →
-              </a>
+              </button>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 30 }}
@@ -431,12 +441,13 @@ function Index() {
               Order directly from our seasonal collection for door-to-door
               delivery in carbon-neutral packaging.
             </p>
-            <a
-              href="#products"
+            <button
+              type="button"
+              onClick={() => scrollToSection("products")}
               className="bg-forest text-cream px-8 py-3 rounded-full text-sm font-medium tracking-wide hover:bg-forest-deep transition-colors"
             >
               Shop Now
-            </a>
+            </button>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -456,12 +467,13 @@ function Index() {
               Wholesale pricing, custom pallets, and dedicated account support
               for supermarkets, restaurants, and food-service operators.
             </p>
-            <a
-              href="#trade"
+            <button
+              type="button"
+              onClick={() => scrollToSection("trade")}
               className="border border-forest text-forest px-8 py-3 rounded-full text-sm font-medium tracking-wide hover:bg-forest hover:text-cream transition-colors"
             >
               Become a Partner
-            </a>
+            </button>
           </motion.div>
         </div>
       </section>

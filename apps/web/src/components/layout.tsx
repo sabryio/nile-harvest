@@ -2,6 +2,7 @@
 // Reusable across all routes via __root.tsx
 
 import { type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { Navbar } from "./navbar";
 
 interface LayoutProps {
@@ -17,24 +18,24 @@ export function Layout({ children }: LayoutProps) {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
           <span className="font-display text-xl">Freshly Frozen</span>
           <div className="flex gap-10 text-xs uppercase tracking-[0.2em] font-medium">
-            <a
-              href="#"
+            <Link
+              to="/privacy"
               className="opacity-60 hover:opacity-100 transition-opacity"
             >
               Privacy
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              to="/terms"
               className="opacity-60 hover:opacity-100 transition-opacity"
             >
               Terms
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              to="/logistics"
               className="opacity-60 hover:opacity-100 transition-opacity"
             >
               Logistics
-            </a>
+            </Link>
           </div>
           <p className="text-xs text-forest/40">
             © 2026 Freshly Frozen Preservation Co.

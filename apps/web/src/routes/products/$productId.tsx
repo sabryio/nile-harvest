@@ -45,8 +45,6 @@ function ProductDetail() {
     product: Product;
   };
 
-  console.log({ product });
-
   return (
     <div className="py-24 px-6">
       <div className="max-w-7xl mx-auto">
