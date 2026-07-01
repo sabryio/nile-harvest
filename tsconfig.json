@@ -1,0 +1,3 @@
+{
+  "extends": "@nile-harvest/config/tsconfig.base.json"
+}
