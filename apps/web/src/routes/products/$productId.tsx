@@ -90,7 +90,6 @@ function ProductDetail() {
               {product.name}
             </h1>
             <p className="text-sm text-forest/60 mb-6">{product.origin}</p>
-            <div className="text-3xl font-medium mb-8">{product.price}</div>
 
             <div className="prose prose-forest max-w-none mb-12">
               <p className="text-lg leading-relaxed text-forest/80">

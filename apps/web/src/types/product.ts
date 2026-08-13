@@ -5,7 +5,6 @@ export interface Product {
   id: string; // Slug format: "heritage-raspberries"
   name: string;
   origin: string;
-  price: string;
   image: string;
   description: string;
   specifications: {

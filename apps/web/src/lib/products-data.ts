@@ -15,7 +15,6 @@ const products: Product[] = [
     id: "heritage-raspberries",
     name: "Heritage Raspberries",
     origin: "Lassen County, CA",
-    price: "$14.00 / 1lb",
     image: productRaspberries,
     description:
       "Ruby-red heirloom raspberries picked at peak ripeness and individually quick-frozen within 4 hours of harvest. Each berry retains its delicate structure, vibrant color, and full antioxidant profile. Perfect for smoothies, desserts, or thawing as a fresh topping.",
@@ -39,7 +38,6 @@ const products: Product[] = [
     id: "emerald-okra",
     name: "Emerald Okra",
     origin: "Coastal Lowlands",
-    price: "$9.50 / 1lb",
     image: productOkra,
     description:
       "Tender young okra pods harvested at 3-4 inches for optimal texture. Flash-frozen to preserve the natural mucilage and vibrant green color. Ideal for gumbo, stir-fries, and roasting. No sliminess when cooked from frozen.",
@@ -58,7 +56,6 @@ const products: Product[] = [
     id: "midnight-berries",
     name: "Midnight Berries",
     origin: "Pacific Northwest",
-    price: "$12.00 / 1lb",
     image: productBlackberries,
     description:
       "Wild-cultivated blackberries from the misty forests of the Pacific Northwest. Deep purple, almost black, with a perfect balance of sweetness and tartness. IQF process ensures no clumping—pour exactly what you need for baking, sauces, or breakfast bowls.",
@@ -82,7 +79,6 @@ const products: Product[] = [
     id: "super-sweet-corn",
     name: "Super-Sweet Corn",
     origin: "Central Plains",
-    price: "$8.00 / 1lb",
     image: productCorn,
     description:
       "Golden kernels cut from the cob within 2 hours of harvest, preserving natural sugars before they convert to starch. Each kernel bursts with summer sweetness. Perfect for soups, salads, salsas, or as a vibrant side dish.",

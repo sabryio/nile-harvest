@@ -79,9 +79,6 @@ function ProductsIndex() {
                   </span>
                   <h2 className="font-display text-2xl">{product.name}</h2>
                   <p className="text-sm text-forest/60">{product.origin}</p>
-                  <div className="pt-2">
-                    <span className="text-lg font-medium">{product.price}</span>
-                  </div>
                 </div>
               </motion.article>
             </Link>

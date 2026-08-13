@@ -330,7 +330,6 @@ function Index() {
                   </div>
                   <h4 className="font-display text-xl mb-1">{p.name}</h4>
                   <p className="text-sm text-forest/60 mb-4">{p.origin}</p>
-                  <span className="text-sm font-medium">{p.price}</span>
                 </motion.div>
               </Link>
             ))}
